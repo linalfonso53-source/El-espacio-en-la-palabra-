@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizarra Interactiva - Reorganiza Frases</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { box-sizing: border-box; }
+        .dragging { opacity: 0.5; transform: rotate(5deg); z-index: 1000; }
+        .drop-zone { min-height: 60px; transition: all 0.3s ease; }
+        .drop-zone.drag-over { background-color: #dbeafe; border: 2px dashed #3b82f6; }
+        .phrase-button { cursor: grab; transition: all 0.2s ease; user-select: none; }
+        .phrase-button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .phrase-button:active { cursor: grabbing; }
+        .original-text { line-height: 1.8; }
+        .highlight { background-color: #fef3c7; padding: 2px 4px; border-radius: 4px; border: 1px dashed #f59e0b; }
+        .selection-mode { cursor: text; }
+        .selection-mode p { cursor: text; }
+        .user-selection { background-color: #dbeafe; padding: 2px 4px; border-radius: 4px; border: 2px solid #3b82f6; cursor: pointer; }
+        .user-selection:hover { background-color: #bfdbfe; }
+        .extracted-space { background-color: #f3f4f6; border-radius: 4px; border: 1px dashed #9ca3af; display: inline-block; min-width: 20px; height: 1.2em; opacity: 0.7; cursor: help; transition: all 0.3s ease; }
+        .extracted-space.drag-over { background-color: #dbeafe; border: 2px solid #3b82f6; opacity: 1; }
+        .filled-space { background-color: #dcfce7; border: 1px solid #16a34a; padding: 2px 4px; border-radius: 4px; display: inline-block; opacity: 1; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-blue-50 min-h-full">
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">📝 Pizarra Interactiva</h1>
+            <p class="text-gray-600">Extrae frases del texto y reorganízalas arrastrándolas</p>
+        </header>
+        <div class="grid lg:grid-cols-2 gap-8">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
+                    📖 Texto Original
+                    <div class="ml-auto flex gap-2">
+                        <button id="selectModeBtn" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">Modo Selección</button>
+                        <button id="clearSelectionsBtn" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">Limpiar Selecciones</button>
+                    </div>
+                </h2>
+                <div id="originalText" class="original-text text-gray-700 leading-relaxed">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">1980 - La ciudad destruida</h3>
+                    <p class="text-sm text-gray-600 mb-4 italic">Simposio de Arte no objetual, Medellín.</p>
+                    <p class="mb-4">Me permito participar en este simposio en calidad de arquitecto...</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4 flex items-center">
+                    🎯 Tu Reorganización
+                    <button id="clearBtn" class="ml-auto bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">Limpiar</button>
+                </h2>
+                <div id="phrasesContainer" class="mb-6">
+                    <h3 class="text-lg font-medium text-gray-700 mb-3">Frases Disponibles:</h3>
+                    <div id="phrasesList" class="flex flex-wrap gap-2 min-h-[60px] p-3 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
+                        <p class="text-gray-500 text-sm">Activa "Modo Selección" y selecciona texto en el documento para crear frases</p>
+                    </div>
+                </div>
+                <div id="reorganizationArea">
+                    <h3 class="text-lg font-medium text-gray-700 mb-3">Tu Nuevo Orden:</h3>
+                    <div id="dropZone" class="drop-zone bg-gray-50 rounded-lg border-2 border-dashed border-gray-300 p-4 min-h-[300px]">
+                        <p class="text-gray-500 text-center">Arrastra las frases aquí para reorganizarlas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
